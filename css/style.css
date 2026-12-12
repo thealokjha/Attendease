@@ -174,3 +174,38 @@ footer {
         font-size: 22px;
     }
 }
+
+/* ===== FOOTER ===== */
+
+.site-footer {
+    width: 100%;
+    margin-top: 35px;
+    padding: 20px 10px;
+    text-align: center;
+    border-top: 1px solid #e5e7eb;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.site-footer p {
+    margin: 6px 0;
+}
+
+.site-footer a {
+    color: #16a34a;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.site-footer a:hover {
+    text-decoration: underline;
+}
+
+.footer-tech {
+    font-size: 12px;
+}
+
+.footer-copyright {
+    font-size: 11px;
+    color: #94a3b8;
+}
