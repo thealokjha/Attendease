@@ -220,3 +220,20 @@ button:hover {
         font-size: 22px;
     }
 }
+
+/* ===== INPUT VALIDATION ===== */
+
+.input-group input:invalid:focus {
+    border-color: #bd4141;
+}
+
+#errorMessage {
+    color: #bd4141;
+    font-size: 13px;
+    margin-top: 12px;
+    line-height: 1.5;
+}
+
+#errorMessage:empty {
+    display: none;
+}

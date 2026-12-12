@@ -1,56 +1,93 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Attendance Calculator</title>
+
+    <title>AttendEase - Attendance Calculator</title>
+
+    <!-- CSS -->
     <link rel="stylesheet" href="css/style.css">
+
+    <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+
+    <meta name="description" content="AttendEase is a simple attendance calculator that helps students calculate their attendance percentage and maintain the 75% attendance target.">
 </head>
+
 <body>
 
-    <div class="calculator">
+    <!-- MAIN CALCULATOR -->
+    <main class="calculator">
 
         <header>
             <h1>Attendance Calculator</h1>
             <p>Calculate and manage your attendance.</p>
         </header>
 
+        <!-- TOTAL CLASSES -->
         <div class="input-group">
-            <label for="totalClasses">Total Classes Conducted</label>
+
+            <label for="totalClasses">
+                Total Classes Conducted
+            </label>
+
             <input
                 type="number"
                 id="totalClasses"
-                min="0"
+                min="1"
+                step="1"
                 placeholder="Enter total classes"
+                required
             >
+
         </div>
 
+        <!-- ATTENDED CLASSES -->
         <div class="input-group">
-            <label for="attendedClasses">Classes Attended</label>
+
+            <label for="attendedClasses">
+                Classes Attended
+            </label>
+
             <input
                 type="number"
                 id="attendedClasses"
                 min="0"
+                step="1"
                 placeholder="Enter classes attended"
+                required
             >
+
         </div>
 
-        <button id="calculateBtn">Calculate Attendance</button>
+        <!-- CALCULATE BUTTON -->
+        <button id="calculateBtn" type="button">
+            Calculate Attendance
+        </button>
 
-        <p id="errorMessage" role="alert"></p>
+        <!-- ERROR MESSAGE -->
+        <p id="errorMessage" role="alert" aria-live="polite"></p>
 
-        <div id="result" class="result" hidden>
+        <!-- RESULTS -->
+        <section id="result" class="result" hidden>
 
             <div class="percentage">
+
                 <span id="attendancePercentage">0%</span>
+
                 <p>Current Attendance</p>
+
             </div>
 
+            <!-- STATUS -->
             <div id="status" class="status"></div>
 
+            <!-- ATTENDANCE DETAILS -->
             <div class="details">
+
                 <div class="detail-row">
                     <span>Attendance Target</span>
                     <strong>75%</strong>
@@ -75,37 +112,39 @@
                     <span>Maximum Future Absences</span>
                     <strong id="missableClasses">0</strong>
                 </div>
+
             </div>
 
-        </div>
+        </section>
 
-        <footer>
-            <p>Attendance Calculator · Target 75%</p>
-        </footer>
+    </main>
 
-    </div>
+    <!-- FOOTER -->
+    <footer class="site-footer">
 
+        <p>
+            Built with ❤️ by
+            <a
+                href="https://github.com/thealokjha"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Alok Jha
+            </a>
+        </p>
+
+        <p class="footer-tech">
+            Made with HTML, CSS & JavaScript
+        </p>
+
+        <p class="footer-copyright">
+            © 2026 AttendEase. All rights reserved.
+        </p>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
     <script src="js/script.js"></script>
-
-
-<footer class="site-footer">
-    <p>
-        Built with ❤️ by
-        <a href="https://github.com/thealokjha"
-           target="_blank"
-           rel="noopener noreferrer">
-            Alok Jha
-        </a>
-    </p>
-
-    <p class="footer-tech">
-        Made with HTML, CSS & JavaScript
-    </p>
-
-    <p class="footer-copyright">
-        © 2026 AttendEase. All rights reserved.
-    </p>
-</footer>
 
 </body>
 </html>

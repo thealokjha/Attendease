@@ -1,71 +1,100 @@
 
+// =====================================
+// ATTENDEASE - INPUT VALIDATION
+// =====================================
+
 const TARGET = 75;
 
-const totalInput = document.getElementById("totalClasses");
-const attendedInput = document.getElementById("attendedClasses");
+// Get HTML elements
+const totalClassesInput = document.getElementById("totalClasses");
+const attendedClassesInput = document.getElementById("attendedClasses");
 const calculateBtn = document.getElementById("calculateBtn");
 
-const result = document.getElementById("result");
 const errorMessage = document.getElementById("errorMessage");
+const result = document.getElementById("result");
 
-calculateBtn.addEventListener("click", calculateAttendance);
+// =====================================
+// VALIDATION FUNCTION
+// =====================================
+
+function validateInputs() {
+
+    const totalValue = totalClassesInput.value.trim();
+    const attendedValue = attendedClassesInput.value.trim();
+
+    // Check empty fields
+    if (totalValue === "" || attendedValue === "") {
+        return "Please fill in both fields.";
+    }
+
+    const total = Number(totalValue);
+    const attended = Number(attendedValue);
+
+    // Check valid numbers
+    if (!Number.isFinite(total) || !Number.isFinite(attended)) {
+        return "Please enter valid numbers.";
+    }
+
+    // Check negative numbers
+    if (total < 0 || attended < 0) {
+        return "Negative numbers are not allowed.";
+    }
+
+    // Check decimal numbers
+    if (!Number.isInteger(total) || !Number.isInteger(attended)) {
+        return "Please enter whole numbers only.";
+    }
+
+    // Check zero total classes
+    if (total === 0) {
+        return "Total classes must be at least 1.";
+    }
+
+    // Check attended classes
+    if (attended > total) {
+        return "Attended classes cannot exceed total classes.";
+    }
+
+    // Check extremely large values
+    if (!Number.isSafeInteger(total) || !Number.isSafeInteger(attended)) {
+        return "Please enter smaller, valid numbers.";
+    }
+
+    return null;
+}
+
+// =====================================
+// CALCULATE ATTENDANCE
+// =====================================
 
 function calculateAttendance() {
 
-    const total = Number(totalInput.value);
-    const attended = Number(attendedInput.value);
+    // Validate inputs first
+    const error = validateInputs();
 
+    if (error) {
+        errorMessage.textContent = error;
+        result.hidden = true;
+        return;
+    }
+
+    // Clear previous error
     errorMessage.textContent = "";
-    result.hidden = true;
 
-    // Input validation
+    const total = Number(totalClassesInput.value);
+    const attended = Number(attendedClassesInput.value);
 
-    if (
-        totalInput.value.trim() === "" ||
-        attendedInput.value.trim() === ""
-    ) {
-        errorMessage.textContent = "Please enter both values.";
-        return;
-    }
-
-    if (
-        !Number.isInteger(total) ||
-        !Number.isInteger(attended) ||
-        total < 0 ||
-        attended < 0
-    ) {
-        errorMessage.textContent =
-            "Please enter valid non-negative whole numbers.";
-        return;
-    }
-
-    if (total === 0) {
-        errorMessage.textContent =
-            "Total classes must be greater than zero.";
-        return;
-    }
-
-    if (attended > total) {
-        errorMessage.textContent =
-            "Attended classes cannot exceed total classes.";
-        return;
-    }
-
-    // Calculate attendance percentage
-
+    // Calculate percentage
     const percentage = (attended / total) * 100;
 
     // Calculate classes required to reach 75%
-
     const deficit = (TARGET / 100 * total) - attended;
 
     const requiredClasses = deficit > 0
         ? Math.ceil(deficit / (1 - TARGET / 100))
         : 0;
 
-    // Calculate maximum additional absences
-    // while maintaining at least 75%
-
+    // Calculate maximum future absences
     const missableClasses = Math.max(
         0,
         Math.floor(
@@ -75,39 +104,59 @@ function calculateAttendance() {
     );
 
     // Display results
+    document.getElementById("attendancePercentage").textContent =
+        percentage.toFixed(2) + "%";
 
-    document.getElementById("attendancePercentage")
-        .textContent = percentage.toFixed(2) + "%";
+    document.getElementById("requiredClasses").textContent =
+        requiredClasses;
 
-    document.getElementById("attendedResult")
-        .textContent = attended;
+    document.getElementById("missableClasses").textContent =
+        missableClasses;
 
-    document.getElementById("totalResult")
-        .textContent = total;
+    // Display target
+    document.getElementById("targetPercentage").textContent =
+        TARGET + "%";
 
-    document.getElementById("requiredClasses")
-        .textContent = requiredClasses;
+    document.getElementById("attendedDisplay").textContent =
+        attended;
 
-    document.getElementById("missableClasses")
-        .textContent = missableClasses;
+    document.getElementById("totalDisplay").textContent =
+        total;
 
     // Attendance status
-
     const status = document.getElementById("status");
 
     if (percentage >= TARGET) {
 
-        status.textContent = "You are meeting your attendance target.";
+        status.textContent = "You are meeting the 75% attendance target.";
 
         status.className = "status good";
 
     } else {
 
-        status.textContent = "Your attendance is below 75%.";
+        status.textContent = "Your attendance is below the 75% target.";
 
         status.className = "status bad";
-
     }
 
+    // Show result
     result.hidden = false;
+}
+
+// =====================================
+// BUTTON EVENT
+// =====================================
+
+calculateBtn.addEventListener("click", calculateAttendance);
+
+// =====================================
+// CLEAR ERRORS WHEN INPUT CHANGES
+// =====================================
+
+totalClassesInput.addEventListener("input", clearErrors);
+attendedClassesInput.addEventListener("input", clearErrors);
+
+function clearErrors() {
+    errorMessage.textContent = "";
+    result.hidden = true;
 }
