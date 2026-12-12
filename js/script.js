@@ -113,9 +113,7 @@ function calculateAttendance() {
     document.getElementById("missableClasses").textContent =
         missableClasses;
 
-    // Display target
-    document.getElementById("targetPercentage").textContent =
-        TARGET + "%";
+   
 
     document.getElementById("attendedDisplay").textContent =
         attended;
