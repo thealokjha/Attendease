@@ -22,7 +22,6 @@ function validateInputs() {
     const totalValue = totalClassesInput.value.trim();
     const attendedValue = attendedClassesInput.value.trim();
 
-    // Check empty fields
     if (totalValue === "" || attendedValue === "") {
         return "Please fill in both fields.";
     }
@@ -30,32 +29,26 @@ function validateInputs() {
     const total = Number(totalValue);
     const attended = Number(attendedValue);
 
-    // Check valid numbers
     if (!Number.isFinite(total) || !Number.isFinite(attended)) {
         return "Please enter valid numbers.";
     }
 
-    // Check negative numbers
     if (total < 0 || attended < 0) {
         return "Negative numbers are not allowed.";
     }
 
-    // Check decimal numbers
     if (!Number.isInteger(total) || !Number.isInteger(attended)) {
         return "Please enter whole numbers only.";
     }
 
-    // Check zero total classes
     if (total === 0) {
         return "Total classes must be at least 1.";
     }
 
-    // Check attended classes
     if (attended > total) {
         return "Attended classes cannot exceed total classes.";
     }
 
-    // Check extremely large values
     if (!Number.isSafeInteger(total) || !Number.isSafeInteger(attended)) {
         return "Please enter smaller, valid numbers.";
     }
@@ -69,7 +62,6 @@ function validateInputs() {
 
 function calculateAttendance() {
 
-    // Validate inputs first
     const error = validateInputs();
 
     if (error) {
@@ -78,13 +70,12 @@ function calculateAttendance() {
         return;
     }
 
-    // Clear previous error
     errorMessage.textContent = "";
 
     const total = Number(totalClassesInput.value);
     const attended = Number(attendedClassesInput.value);
 
-    // Calculate percentage
+    // Calculate attendance percentage
     const percentage = (attended / total) * 100;
 
     // Calculate classes required to reach 75%
@@ -113,27 +104,20 @@ function calculateAttendance() {
     document.getElementById("missableClasses").textContent =
         missableClasses;
 
-   
-
-    document.getElementById("attendedDisplay").textContent =
+    document.getElementById("attendedResult").textContent =
         attended;
 
-    document.getElementById("totalDisplay").textContent =
+    document.getElementById("totalResult").textContent =
         total;
 
     // Attendance status
     const status = document.getElementById("status");
 
     if (percentage >= TARGET) {
-
         status.textContent = "You are meeting the 75% attendance target.";
-
         status.className = "status good";
-
     } else {
-
         status.textContent = "Your attendance is below the 75% target.";
-
         status.className = "status bad";
     }
 
