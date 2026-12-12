@@ -1,573 +1,89 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>AttendEase | Student Attendance Manager</title>
-
+    <title>Attendance Calculator</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
 
-<div class="app-layout">
+    <div class="calculator">
 
-    <!-- SIDEBAR -->
-    <aside class="sidebar">
-
-        <div class="brand">
-            <div class="brand-icon">A</div>
-            <div>
-                <h2>AttendEase</h2>
-                <span>Student workspace</span>
-            </div>
-        </div>
-
-        <div class="sidebar-label">MENU</div>
-
-        <nav class="sidebar-nav">
-
-            <a href="#dashboard" class="nav-link active">
-                <span>▦</span> Dashboard
-            </a>
-
-            <a href="#subjects" class="nav-link">
-                <span>▤</span> My Subjects
-            </a>
-
-            <a href="#import" class="nav-link">
-                <span>⇧</span> Import Timetable
-            </a>
-
-            <a href="#reports" class="nav-link">
-                <span>▥</span> Reports
-            </a>
-
-        </nav>
-
-        <div class="sidebar-bottom">
-
-            <div class="target-card">
-                <div class="target-icon">◎</div>
-                <h4>Your attendance goal</h4>
-                <div class="target-number">75%</div>
-                <p>Stay consistent. Stay on track.</p>
-            </div>
-
-            <div class="sidebar-footer">
-                AttendEase v1.0<br>
-                Made for students
-            </div>
-
-        </div>
-
-    </aside>
-
-
-    <!-- MAIN CONTENT -->
-    <main class="main-content">
-
-        <!-- TOPBAR -->
-        <header class="topbar">
-
-            <div>
-                <p class="topbar-label">STUDENT WORKSPACE</p>
-                <h2>Attendance Dashboard</h2>
-            </div>
-
-            <button
-                id="addSubjectBtn"
-                class="primary-btn"
-                type="button">
-                + Add Subject
-            </button>
-
+        <header>
+            <h1>Attendance Calculator</h1>
+            <p>Calculate and manage your attendance.</p>
         </header>
 
+        <div class="input-group">
+            <label for="totalClasses">Total Classes Conducted</label>
+            <input
+                type="number"
+                id="totalClasses"
+                min="0"
+                placeholder="Enter total classes"
+            >
+        </div>
 
-        <!-- DASHBOARD -->
-        <section id="dashboard" class="page-section">
+        <div class="input-group">
+            <label for="attendedClasses">Classes Attended</label>
+            <input
+                type="number"
+                id="attendedClasses"
+                min="0"
+                placeholder="Enter classes attended"
+            >
+        </div>
 
-            <div class="welcome-banner">
+        <button id="calculateBtn">Calculate Attendance</button>
 
-                <div class="welcome-content">
+        <p id="errorMessage" role="alert"></p>
 
-                    <span class="welcome-tag">
-                        YOUR ACADEMIC OVERVIEW
-                    </span>
+        <div id="result" class="result" hidden>
 
-                    <h1>Welcome to AttendEase.</h1>
-
-                    <p>
-                        Keep track of your classes, monitor your attendance
-                        and stay ahead of your academic goals.
-                    </p>
-
-                </div>
-
-                <div class="welcome-decoration">
-                    <div class="welcome-circle circle-one"></div>
-                    <div class="welcome-circle circle-two"></div>
-                    <div class="welcome-symbol">✓</div>
-                </div>
-
+            <div class="percentage">
+                <span id="attendancePercentage">0%</span>
+                <p>Current Attendance</p>
             </div>
 
+            <div id="status" class="status"></div>
 
-            <!-- STATISTICS -->
-            <div class="section-heading">
-
-                <div>
-                    <h3>Your Statistics</h3>
-                    <p>A quick look at your attendance performance.</p>
+            <div class="details">
+                <div class="detail-row">
+                    <span>Attendance Target</span>
+                    <strong>75%</strong>
                 </div>
 
+                <div class="detail-row">
+                    <span>Classes Attended</span>
+                    <strong id="attendedResult">0</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Total Classes</span>
+                    <strong id="totalResult">0</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Classes to Attend to Reach 75%</span>
+                    <strong id="requiredClasses">0</strong>
+                </div>
+
+                <div class="detail-row">
+                    <span>Maximum Future Absences</span>
+                    <strong id="missableClasses">0</strong>
+                </div>
             </div>
 
-            <div class="stats-grid">
+        </div>
 
-                <div class="stat-card">
-
-                    <div class="stat-top">
-                        <span>Overall Attendance</span>
-                        <div class="stat-icon purple">%</div>
-                    </div>
-
-                    <h2 id="overallAttendance">0.0%</h2>
-                    <p>Across all subjects</p>
-
-                </div>
-
-
-                <div class="stat-card">
-
-                    <div class="stat-top">
-                        <span>Classes Attended</span>
-                        <div class="stat-icon green">✓</div>
-                    </div>
-
-                    <h2 id="classesAttended">0</h2>
-                    <p>Classes marked present</p>
-
-                </div>
-
-
-                <div class="stat-card">
-
-                    <div class="stat-top">
-                        <span>Total Classes</span>
-                        <div class="stat-icon blue">▤</div>
-                    </div>
-
-                    <h2 id="totalClasses">0</h2>
-                    <p>Classes recorded</p>
-
-                </div>
-
-
-                <div class="stat-card">
-
-                    <div class="stat-top">
-                        <span>Attendance Goal</span>
-                        <div class="stat-icon orange">◎</div>
-                    </div>
-
-                    <h2>75%</h2>
-                    <p>Your minimum target</p>
-
-                </div>
-
-            </div>
-
-
-            <!-- ATTENDANCE OVERVIEW -->
-            <div class="overview-grid">
-
-                <div class="content-card overview-card">
-
-                    <div class="card-heading">
-
-                        <div>
-                            <h3>Attendance Overview</h3>
-                            <p>Your combined attendance performance.</p>
-                        </div>
-
-                        <span class="small-tag">CURRENT</span>
-
-                    </div>
-
-
-                    <div class="overview-content">
-
-                        <div class="overview-progress">
-
-                            <div class="overview-progress-inner">
-
-                                <span
-                                    class="overview-percentage"
-                                    id="overviewPercentage">
-                                    0%
-                                </span>
-
-                                <span class="overview-caption">
-                                    Attendance
-                                </span>
-
-                            </div>
-
-                        </div>
-
-
-                        <div class="overview-details">
-
-                            <div class="legend-item">
-
-                                <span class="legend-dot green-dot"></span>
-
-                                <div>
-                                    <strong>Attendance target</strong>
-                                    <p>Minimum required: 75%</p>
-                                </div>
-
-                            </div>
-
-
-                            <div class="legend-item">
-
-                                <span class="legend-dot purple-dot"></span>
-
-                                <div>
-                                    <strong>Your performance</strong>
-
-                                    <p id="overviewMessage">
-                                        Start recording your classes.
-                                    </p>
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-                <div class="content-card goal-card">
-
-                    <div class="goal-icon">◎</div>
-
-                    <span class="small-tag">YOUR GOAL</span>
-
-                    <h3>Consistency is key.</h3>
-
-                    <p>
-                        Attend your classes regularly to maintain
-                        at least 75% attendance in every subject.
-                    </p>
-
-                    <a href="#subjects" class="text-link">
-                        View my subjects →
-                    </a>
-
-                </div>
-
-            </div>
-
-
-            <!-- SUBJECT PREVIEW -->
-            <div class="section-heading subject-heading">
-
-                <div>
-                    <h3>My Subjects</h3>
-                    <p>Monitor your attendance subject by subject.</p>
-                </div>
-
-                <a href="#subjects" class="text-link">
-                    View all →
-                </a>
-
-            </div>
-
-
-            <div id="subjectsContainer" class="subjects-grid">
-
-                <p class="empty-message">
-                    No subjects added yet. Add a subject or import your timetable.
-                </p>
-
-            </div>
-
-        </section>
-
-
-        <!-- MY SUBJECTS -->
-        <section id="subjects" class="page-section">
-
-            <div class="page-title">
-
-                <span class="page-eyebrow">
-                    ACADEMIC MANAGEMENT
-                </span>
-
-                <h1>My Subjects</h1>
-
-                <p>
-                    Manage your subjects and record your daily attendance.
-                </p>
-
-            </div>
-
-
-            <div class="content-card subjects-page-card">
-
-                <div class="card-heading">
-
-                    <div>
-                        <h3>All Subjects</h3>
-                        <p>
-                            Mark yourself present or absent after each class.
-                        </p>
-                    </div>
-
-                    <button
-                        id="subjectsAddBtn"
-                        class="secondary-btn"
-                        type="button">
-                        + Add Subject
-                    </button>
-
-                </div>
-
-                <p class="subjects-page-note">
-                    Your attendance data is saved automatically in this browser.
-                </p>
-
-            </div>
-
-        </section>
-
-
-        <!-- IMPORT TIMETABLE -->
-        <section id="import" class="page-section">
-
-            <div class="page-title">
-
-                <span class="page-eyebrow">QUICK SETUP</span>
-
-                <h1>Import Timetable</h1>
-
-                <p>
-                    Upload your college timetable to extract possible subject names.
-                </p>
-
-            </div>
-
-
-            <div class="content-card import-card">
-
-                <div class="import-intro">
-
-                    <div class="import-main-icon">⇧</div>
-
-                    <div>
-                        <h3>Upload your timetable</h3>
-
-                        <p>
-                            Select one or multiple timetable files.
-                            Review the extracted entries before importing.
-                        </p>
-                    </div>
-
-                </div>
-
-
-                <div class="upload-box">
-
-                    <div class="upload-icon">↑</div>
-
-                    <h3>Choose your timetable files</h3>
-
-                    <p>
-                        Supported formats: PDF, JPG, JPEG, PNG, XLS and XLSX
-                    </p>
-
-
-                    <input
-                        type="file"
-                        id="timetableInput"
-                        accept=".pdf,.jpg,.jpeg,.png,.xlsx,.xls"
-                        multiple
-                    >
-
-
-                    <button
-                        id="uploadBtn"
-                        class="primary-btn upload-button"
-                        type="button">
-                        Select Files
-                    </button>
-
-
-                    <p id="uploadStatus" class="upload-status">
-                        No files selected.
-                    </p>
-
-                </div>
-
-
-                <!-- EXTRACTION REVIEW -->
-                <div
-                    id="extractionResult"
-                    class="extraction-result">
-
-                    <div class="card-heading">
-
-                        <div>
-                            <h3>Review extracted entries</h3>
-
-                            <p>
-                                Edit the list below. Only the entries you confirm
-                                will be added as subjects.
-                            </p>
-                        </div>
-
-                    </div>
-
-
-                    <label for="detectedSubjects">
-                        Detected subject names
-                    </label>
-
-
-                    <textarea
-                        id="detectedSubjects"
-                        rows="10"
-                        placeholder="Extracted entries will appear here...">
-                    </textarea>
-
-
-                    <div class="import-actions">
-
-                        <button
-                            id="cancelImport"
-                            class="secondary-btn"
-                            type="button">
-                            Cancel
-                        </button>
-
-
-                        <button
-                            id="confirmImport"
-                            class="primary-btn"
-                            type="button">
-                            Confirm Import
-                        </button>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- IMPORT INFORMATION -->
-            <div class="import-info-grid">
-
-                <div class="content-card info-card">
-
-                    <span class="info-number">01</span>
-                    <h4>Upload</h4>
-                    <p>Select your timetable file or files.</p>
-
-                </div>
-
-
-                <div class="content-card info-card">
-
-                    <span class="info-number">02</span>
-                    <h4>Review</h4>
-                    <p>Check and correct the extracted entries.</p>
-
-                </div>
-
-
-                <div class="content-card info-card">
-
-                    <span class="info-number">03</span>
-                    <h4>Confirm</h4>
-                    <p>Import the subjects into your dashboard.</p>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- REPORTS -->
-        <section id="reports" class="page-section">
-
-            <div class="page-title">
-
-                <span class="page-eyebrow">
-                    PERFORMANCE TRACKING
-                </span>
-
-                <h1>Reports</h1>
-
-                <p>
-                    Understand your academic attendance performance.
-                </p>
-
-            </div>
-
-
-            <div class="content-card reports-placeholder">
-
-                <div class="report-icon">▥</div>
-
-                <h3>Attendance reports are coming soon.</h3>
-
-                <p>
-                    This section will include monthly attendance reports,
-                    subject-wise performance and attendance history.
-                </p>
-
-            </div>
-
-        </section>
-
-
-        <!-- FOOTER -->
-        <footer class="main-footer">
-
-            <span>AttendEase</span>
-
-            <span>Track better. Stay consistent.</span>
-
+        <footer>
+            <p>Attendance Calculator · Target 75%</p>
         </footer>
 
-    </main>
+    </div>
 
-</div>
-
-
-<!-- EXTERNAL LIBRARIES -->
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-
-<script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
-
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
-
-
-<!-- ATTENDEASE APPLICATION JAVASCRIPT -->
-
-<script src="js/script.js"></script>
-
+    <script src="js/script.js"></script>
 </body>
 </html>
